@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Ethiopia Radios
 
-## Getting Started
+אתר לניגון תחנות רדיו מאתיופיה בצורה פשוטה ומהירה. האפליקציה מציגה עמוד ייעודי לכל תחנה, נגן אודיו זמני וגלריה מתאימה לנייד ולמסך שולחני.
 
-First, run the development server:
+## תכונות
+
+- גלריה של תחנות רדיו מאתיופיה
+- נגן אודיו עם הפעלה, עצירה, השתקה ובקרת עוצמת קול
+- כתובת ייחודית לכל תחנה
+- תמיכה במכשירים ניידים ובמסך רחב
+- עיצוב מונגש ותמיכה בהעדפת תנועה מופחתת
+- קישורים לאתר הרשמי או לערוץ של כל תחנה
+
+## טכנולוגיות
+
+- [Next.js](https://nextjs.org/) 16
+- [React](https://react.dev/) 19
+- [Tailwind CSS](https://tailwindcss.com/) 4
+- TypeScript
+- Headless UI
+
+## הפעלה מקומית
+
+דרישות: Node.js 20 ומעלה ו-pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+פתחו את כתובת `http://localhost:3000` בדפדפן.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## פקודות
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+pnpm dev     # שרת פיתוח
+pnpm build   # build לייצור
+pnpm start   # הפעלת build
+pnpm lint    # בדיקות ESLint
+```
 
-## Learn More
+## מבנה רלוונטי
 
-To learn more about Next.js, take a look at the following resources:
+```text
+app/
+  page.tsx              # הפניה לתחנת ברירת המחדל
+  layout.tsx            # מבנה האתר, מטא-דאטה והגלריה
+  manifest.ts           # מניפסט התקנה מסוג PWA
+  [slug]/page.tsx       # דף תחנה ייעודי
+  components/           # נגן, גלריה ותצוגת תחנה
+  data/radio_list.ts    # רשימת התחנות והזרמים
+  icon.svg              # אייקון האפליקציה
+  apple-icon.svg        # אייקון מכשירי Apple
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## הוספת תחנה
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+מגדירים תחנה חדשה במערך `radioSrcs` בקובץ `app/data/radio_list.ts`:
 
-## Deploy on Vercel
+```ts
+{
+  id: "station_slug",
+  name: "Station Name",
+  src: "https://stream.example.com/radio",
+  contact: "https://station.example.com",
+  icon: "https://station.example.com/logo.png",
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+הזרמים והלוגואים משתייכים לבעליהם. האפליקציה אינה מאחסנת תוכן אודיו ואינה מתחזקת את התחנות עצמן.

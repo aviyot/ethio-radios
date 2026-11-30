@@ -11,7 +11,8 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Ethiopia Radio",
-  description: "Ethiopia Live Radion Station",
+  description: "Listen to Ethiopian radio stations live",
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: "/icon.svg",
     apple: "/apple-icon.svg",

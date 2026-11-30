@@ -1,25 +1,24 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0F7A3A"/>
-      <stop offset="0.5" stop-color="#F4C430"/>
-      <stop offset="1" stop-color="#C1272D"/>
+    <linearGradient id="base" x1="70" y1="48" x2="442" y2="464" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#078930"/>
+      <stop offset=".5" stop-color="#FCDD09"/>
+      <stop offset="1" stop-color="#DA121A"/>
     </linearGradient>
-    <linearGradient id="dial" x1="256" y1="170" x2="256" y2="372" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0D1B2A"/>
-      <stop offset="1" stop-color="#1B263B"/>
+    <linearGradient id="speaker" x1="256" y1="176" x2="256" y2="394" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17223A"/>
+      <stop offset="1" stop-color="#090D18"/>
     </linearGradient>
   </defs>
-
-  <rect x="32" y="32" width="448" height="448" rx="120" fill="url(#bg)"/>
-
-  <circle cx="256" cy="270" r="122" fill="url(#dial)"/>
-  <circle cx="256" cy="270" r="82" fill="#E0E1DD"/>
-  <circle cx="256" cy="270" r="34" fill="#0D1B2A"/>
-
-  <path d="M158 158L236 228" stroke="#E0E1DD" stroke-width="20" stroke-linecap="round"/>
-  <path d="M354 158L276 228" stroke="#E0E1DD" stroke-width="20" stroke-linecap="round"/>
-
-  <path d="M120 328C120 328 158 296 256 296C354 296 392 328 392 328" stroke="#E0E1DD" stroke-width="18" stroke-linecap="round"/>
-  <path d="M152 362C152 362 184 338 256 338C328 338 360 362 360 362" stroke="#E0E1DD" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#base)"/>
+  <circle cx="256" cy="256" r="176" fill="#101827" fill-opacity=".18"/>
+  <rect x="112" y="132" width="288" height="260" rx="48" fill="url(#speaker)" stroke="#FFF" stroke-opacity=".86" stroke-width="14"/>
+  <circle cx="256" cy="268" r="86" fill="#EAF0F5"/>
+  <circle cx="256" cy="268" r="58" fill="#FCDD09"/>
+  <circle cx="256" cy="268" r="30" fill="#17223A"/>
+  <circle cx="256" cy="268" r="10" fill="#DA121A"/>
+  <circle cx="256" cy="268" r="140" stroke="#FFF" stroke-opacity=".28" stroke-width="12"/>
+  <circle cx="256" cy="268" r="166" stroke="#FFF" stroke-opacity=".14" stroke-width="8"/>
+  <circle cx="175" cy="176" r="12" fill="#078930"/>
+  <circle cx="337" cy="176" r="12" fill="#DA121A"/>
 </svg>
