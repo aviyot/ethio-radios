@@ -2,6 +2,7 @@ export interface Radio {
   id: string;
   name: string;
   src: string;
+  oldSrcs?: string[];
   contact: string;
   icon?: string;
 }
