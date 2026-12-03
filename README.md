@@ -30,6 +30,9 @@ pnpm dev
 
 פתחו את כתובת `http://localhost:3000` בדפדפן.
 
+בהתקנה עם pnpm 9 ב-Vercel, יש לשמור על `packages: ["."]` בקובץ
+`pnpm-workspace.yaml` כדי שהפרויקט יזוהה כ-workspace תקין.
+
 ## פקודות
 
 ```bash
