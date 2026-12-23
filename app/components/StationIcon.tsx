@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { getStationIconCandidates } from "../lib/favicon";
 
 interface StationIconProps {
+  name: string;
   contact: string;
   icon?: string;
   size: number;
@@ -12,7 +13,25 @@ interface StationIconProps {
   loading?: "lazy" | "eager";
 }
 
-export default function StationIcon({
+function getMonogram(name: string): string {
+  const words = name
+    .trim()
+    .split(/\s+/)
+    .filter((word) => /[A-Za-z0-9]/.test(word));
+
+  if (words.length === 0) {
+    return "ER";
+  }
+
+  if (words.length === 1) {
+    return words[0].slice(0, 2).toUpperCase();
+  }
+
+  return `${words[0][0]}${words[1][0]}`.toUpperCase();
+}
+
+function StationIconInner({
+  name,
   contact,
   icon,
   size,
@@ -25,32 +44,52 @@ export default function StationIcon({
     [icon, contact],
   );
   const [index, setIndex] = useState(0);
-  const [isHidden, setIsHidden] = useState(false);
-
-  if (isHidden || candidates.length === 0) {
-    return null;
-  }
+  const [failed, setFailed] = useState(false);
 
   const src = candidates[index];
 
   useEffect(() => {
-    const img = imgRef.current;
-
-    if (!img) {
+    if (failed || !src) {
       return;
     }
 
-    // If the resource failed before hydration, onError may not fire.
-    if (img.complete && img.naturalWidth === 0) {
-      if (index < candidates.length - 1) {
-        setIndex((prev) => prev + 1);
-      } else {
-        setIsHidden(true);
+    let cancelled = false;
+    const frameId = window.requestAnimationFrame(() => {
+      if (cancelled) {
+        return;
       }
-    }
-  }, [index, candidates.length, src]);
+
+      const img = imgRef.current;
+      // If the resource failed before hydration, onError may not fire.
+      if (img && img.complete && img.naturalWidth === 0) {
+        if (index < candidates.length - 1) {
+          setIndex((prev) => prev + 1);
+        } else {
+          setFailed(true);
+        }
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [index, candidates.length, failed, src]);
+
+  if (failed || !src) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`inline-flex shrink-0 select-none items-center justify-center bg-linear-to-br from-primary/90 via-surface to-danger/90 text-[10px] font-bold tracking-tight text-white ${className}`}
+      >
+        {getMonogram(name)}
+      </span>
+    );
+  }
 
   return (
+    // External station logos come from arbitrary third-party domains.
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       ref={imgRef}
       src={src}
@@ -58,15 +97,21 @@ export default function StationIcon({
       width={size}
       height={size}
       loading={loading}
-      className={className}
+      decoding="async"
+      referrerPolicy="no-referrer"
+      className={`shrink-0 object-contain ${className}`}
       onError={() => {
         if (index < candidates.length - 1) {
           setIndex((prev) => prev + 1);
           return;
         }
 
-        setIsHidden(true);
+        setFailed(true);
       }}
     />
   );
+}
+
+export default function StationIcon(props: StationIconProps) {
+  return <StationIconInner key={`${props.icon ?? ""}|${props.contact}`} {...props} />;
 }

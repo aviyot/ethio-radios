@@ -15,16 +15,28 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "en",
     icons: [
       {
+        src: "/pwa-icon/192",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/pwa-icon/512",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/pwa-icon/512",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
+      {
         src: "/icon.svg",
         sizes: "512x512",
         type: "image/svg+xml",
         purpose: "any",
-      },
-      {
-        src: "/apple-icon.svg",
-        sizes: "512x512",
-        type: "image/svg+xml",
-        purpose: "maskable",
       },
     ],
   };

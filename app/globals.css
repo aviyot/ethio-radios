@@ -47,8 +47,8 @@ body {
 
 .radio-card-active {
   box-shadow:
-    0 0 0 1px rgba(252, 221, 9, 0.4),
-    0 14px 28px rgba(252, 221, 9, 0.2);
+    0 0 0 1px rgba(252, 221, 9, 0.35),
+    0 12px 26px rgba(252, 221, 9, 0.18);
 }
 
 .player-enter {
@@ -59,16 +59,49 @@ body {
   position: relative;
   display: grid;
   place-items: center;
-  width: 112px;
-  height: 112px;
+  width: 84px;
+  height: 84px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
   background: linear-gradient(
-    160deg,
+    155deg,
     var(--color-primary),
+    #b88f00 50%,
     var(--color-danger)
   );
   color: #fff;
-  box-shadow: 0 10px 30px rgba(218, 18, 26, 0.35);
+  cursor: pointer;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.4),
+    0 8px 24px rgba(218, 18, 26, 0.28);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+@media (min-width: 640px) {
+  .player-core {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+.player-core:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.45),
+    0 10px 28px rgba(252, 221, 9, 0.24);
+}
+
+.player-core:active {
+  transform: scale(0.97);
+}
+
+.player-core:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
 }
 
 .player-core::before,
@@ -77,31 +110,33 @@ body {
   position: absolute;
   inset: -8px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
   opacity: 0;
+  pointer-events: none;
 }
 
 .player-core.is-playing::before {
-  animation: pulseRing 1.8s ease-out infinite;
+  animation: pulseRing 1.9s ease-out infinite;
 }
 
 .player-core.is-playing::after {
-  animation: pulseRing 1.8s ease-out 0.6s infinite;
+  animation: pulseRing 1.9s ease-out 0.65s infinite;
 }
 
 .volume-slider {
   width: 100%;
   accent-color: var(--color-accent);
+  cursor: pointer;
 }
 
 @keyframes pulseRing {
   0% {
     transform: scale(1);
-    opacity: 0.7;
+    opacity: 0.72;
   }
 
   100% {
-    transform: scale(1.35);
+    transform: scale(1.38);
     opacity: 0;
   }
 }

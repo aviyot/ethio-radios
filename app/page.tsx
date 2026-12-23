@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
+import { radioSrcs } from "./data/radio_list";
+
 export default function Home() {
-  redirect("/sheger_102.1");
-  return <></>;
+  redirect(`/${radioSrcs[0].id}`);
 }

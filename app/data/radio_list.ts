@@ -6,14 +6,13 @@ export const radioSrcs: Radio[] = [
     name: "Sheger 102.1",
     src: "https://stream.zenolive.com/y91n1vtbaw5tv",
     contact: "https://www.shegerfm.com",
-    icon: "/radio-icons/sheger.png",
   },
   {
     id: "ethio_107.8",
     name: "Ethio FM 107.8",
     src: "https://stream.zeno.fm/b8skbyqeqeruv",
     contact: "https://ethiofm107.com",
-    icon: "/wp-content/uploads/2020/02/rect835.png",
+    icon: "https://ethiofm107.com/wp-content/uploads/2020/02/rect835.png",
   },
   {
     id: "bisra_101.1",
@@ -21,7 +20,7 @@ export const radioSrcs: Radio[] = [
     src: "https://bisratfm-atunwadigital.streamguys1.com/bisratfm",
     oldSrcs: ["http://stream.zeno.fm/zvaru17saxquv"],
     contact: "https://bisratfm.com/",
-    icon: "http://bisratfm.com/wp-content/uploads/2014/09/BisratFM-logo_w-e1410450552828.png",
+    icon: "https://bisratfm.com/wp-content/uploads/2014/09/BisratFM-logo_w-e1410450552828.png",
   },
   {
     id: "ahadu_radio",
